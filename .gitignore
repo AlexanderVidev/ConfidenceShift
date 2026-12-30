@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/
+figures/
+results/*
+!results/sst2_calibration_logits.csv
+!results/sst2_evaluation_logits.csv
+!results/imdb_evaluation_logits.csv
+!results/calibration_metrics.csv
+!results/bootstrap_comparisons.csv
+!results/abstention_metrics.csv
