@@ -9,3 +9,10 @@ results/*
 !results/calibration_metrics.csv
 !results/bootstrap_comparisons.csv
 !results/abstention_metrics.csv
+.env
+.env.*
+.streamlit/secrets.toml
+.pytest_cache/
+*.pyc
+*.safetensors
+pytorch_model*.bin

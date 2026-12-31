@@ -2,3 +2,4 @@
 torch==2.8.0
 datasets==4.4.1
 transformers==4.57.1
+pyarrow==21.0.0

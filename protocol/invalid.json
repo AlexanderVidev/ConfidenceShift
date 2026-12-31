@@ -1,0 +1,4 @@
+{
+  "request": {"text": " ", "model_id": "distilbert", "threshold": 0.95},
+  "response": {"error": "Expected nonempty text"}
+}

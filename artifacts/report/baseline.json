@@ -1,0 +1,20 @@
+{
+  "sst2_calibration": {
+    "changed": 0,
+    "max_logit_delta": 8.761882781982422e-06,
+    "mean_logit_delta": 1.041043481438197e-06,
+    "max_confidence_delta": 3.0756174294044314e-06
+  },
+  "sst2_evaluation": {
+    "changed": 0,
+    "max_logit_delta": 1.3679265975868882e-05,
+    "mean_logit_delta": 1.0624724448867836e-06,
+    "max_confidence_delta": 6.0192265081138174e-06
+  },
+  "imdb_evaluation": {
+    "changed": 0,
+    "max_logit_delta": 1.984834671026059e-05,
+    "mean_logit_delta": 1.4038973604351977e-06,
+    "max_confidence_delta": 8.80360967492333e-06
+  }
+}

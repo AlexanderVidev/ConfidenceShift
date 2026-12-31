@@ -1,0 +1,33 @@
+{
+  "request": {
+    "text": "An unusual ending.",
+    "model_id": "distilbert",
+    "threshold": 0.5
+  },
+  "response": {
+    "run_id": "synthetic",
+    "model_id": "distilbert",
+    "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+    "truncated": false,
+    "results": {
+      "raw": {
+        "label": "negative",
+        "positive_probability": 0.5,
+        "confidence": 0.5,
+        "review": false
+      },
+      "temperature": {
+        "label": "negative",
+        "positive_probability": 0.5,
+        "confidence": 0.5,
+        "review": false
+      },
+      "platt": {
+        "label": "negative",
+        "positive_probability": 0.2689414213699951,
+        "confidence": 0.7310585786300049,
+        "review": false
+      }
+    }
+  }
+}

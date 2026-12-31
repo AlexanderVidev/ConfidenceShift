@@ -1,5 +1,8 @@
 
+from inputs import local_input
+from registry import checkpoint, LABELS
 import time
+import sys
 import random
 import json
 
@@ -34,42 +37,46 @@ def set_seed():
         torch.cuda.manual_seed_all(SEED)
 
 
-def load_model():
+def load_model(model_id="distilbert"):
+    spec = checkpoint(model_id)
     device = torch.device(
         "cuda" if torch.cuda.is_available() else "cpu"
     )
 
-    print(f"Using device: {device}")
+    print(f"Using device: {device}", file=sys.stderr)
 
     if device.type == "cuda":
-        print(f"GPU: {torch.cuda.get_device_name(0)}")
+        print(f"GPU: {torch.cuda.get_device_name(0)}", file=sys.stderr)
 
+    source = local_input(model_id) or spec.repo
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME,
-        revision=MODEL_REVISION
+        source,
+        revision=spec.revision
     )
 
     model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_NAME,
-        revision=MODEL_REVISION
+        source,
+        revision=spec.revision
     )
 
     model.to(device)
     model.eval()
 
-    assert model.config.id2label == {
-        0: "NEGATIVE",
-        1: "POSITIVE"
-    }
+    labels = {i: label.lower() for i, label in model.config.id2label.items()}
+    if labels != dict(enumerate(LABELS)):
+        raise ValueError("Expected negative at index 0 and positive at index 1")
 
-    print("Model loaded successfully.")
-    print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}")
-    print(f"Model revision: {model.config._commit_hash}")
+    print("Model loaded successfully.", file=sys.stderr)
+    print(f"Parameters: {sum(p.numel() for p in model.parameters()):,}", file=sys.stderr)
+    print(f"Model revision: {spec.revision}", file=sys.stderr)
 
     return tokenizer, model, device
 
 
 def run_inference(df, tokenizer, model, device, name):
+    original_index = df.index
+    # Group similar lengths to reduce padding, then restore protocol order.
+    df = df.sort_values("text", key=lambda texts: texts.str.len(), kind="stable")
     all_logits = []
     all_lengths = []
 
@@ -181,7 +188,7 @@ def run_inference(df, tokenizer, model, device, name):
         "mean_token_length": float(result["token_length"].mean())
     }
 
-    return result, metadata
+    return result.loc[original_index], metadata
 
 
 def main():
@@ -194,30 +201,11 @@ def main():
 
     tokenizer, model, device = load_model()
 
-    partitions = [
-        "sst2_calibration",
-        "sst2_evaluation",
-        "imdb_evaluation"
-    ]
-
-    expected_sizes = [436, 436, 2000]
-
+    from splits import load_splits
     all_results = []
     all_metadata = []
 
-    for name, expected_size in zip(
-        partitions,
-        expected_sizes
-    ):
-        df = pd.read_csv(
-            DATA_DIR / f"{name}.csv",
-            keep_default_na=False
-        )
-
-        assert len(df) == expected_size
-        assert df["example_id"].is_unique
-        assert set(df["label"].unique()) == {0, 1}
-
+    for name, df in load_splits(DATA_DIR).items():
         result, metadata = run_inference(
             df,
             tokenizer,

@@ -1,0 +1,4 @@
+model_id,warm_requests,first_ms,median_ms,p95_ms
+distilbert,20,12240.89,99.83,294.02
+bert,20,3049.41,259.11,706.01
+roberta,20,1955.26,569.42,1321.84
