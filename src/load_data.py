@@ -1,12 +1,13 @@
 
-from datasets import load_dataset
+from datasets import load_dataset, Dataset
+from inputs import local_input
 from sklearn.model_selection import train_test_split
 from collections import Counter
 import numpy as np
 import pandas as pd
 
 from config import (
-    SST2_DATASET,
+    SST2_DATASET, DATASET_REVISIONS,
     IMDB_DATASET,
     SEED,
     CALIBRATION_SIZE,
@@ -17,7 +18,11 @@ from config import (
 
 
 def prepare_sst2():
-    dataset = load_dataset(SST2_DATASET, split="validation")
+    path = local_input("sst2.parquet")
+    if path:
+        dataset = Dataset.from_parquet(path)
+    else:
+        dataset = load_dataset(SST2_DATASET, revision=DATASET_REVISIONS[SST2_DATASET], split="validation")
 
     indices = np.arange(len(dataset))
     labels = np.array(dataset["label"])
@@ -54,7 +59,11 @@ def prepare_sst2():
 
 
 def prepare_imdb():
-    dataset = load_dataset(IMDB_DATASET, split="test")
+    path = local_input("imdb.parquet")
+    if path:
+        dataset = Dataset.from_parquet(path)
+    else:
+        dataset = load_dataset(IMDB_DATASET, revision=DATASET_REVISIONS[IMDB_DATASET], split="test")
 
     labels = np.array(dataset["label"])
 

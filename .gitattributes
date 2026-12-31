@@ -1,0 +1,3 @@
+results/*_logits.csv -text
+protocol/*.csv text eol=lf
+artifacts/** text eol=lf

@@ -1,0 +1,8 @@
+-r requirements.txt
+fastapi==0.121.3
+pydantic==2.12.5
+uvicorn==0.38.0
+httpx==0.28.1
+streamlit==1.52.2
+altair==5.5.0
+pyarrow==21.0.0

@@ -1,0 +1,54 @@
+name: Verify ConfidenceShift
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      weights:
+        description: Download pinned CPU checkpoints and check UI/API parity
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  OMP_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  PYTHONPATH: src
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: |
+            requirements*.txt
+            constraints-linux.txt
+      - run: pip install -c constraints-linux.txt -r requirements-app.txt
+      - run: python -m unittest discover -s src
+      - run: python -m unittest discover -s integration
+      - run: python src/benchmark.py
+      - run: python src/verify_release.py
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t confidenceshift .
+      - run: |
+          docker run -d --name confidence -p 127.0.0.1:8090:8090 confidenceshift
+          curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8090/health | grep '"status":"ok"'
+          curl -fsS http://127.0.0.1:8090/openapi.json | grep -q '/predict'
+      - if: failure()
+        run: docker logs confidence
+  live:
+    if: github.event_name == 'workflow_dispatch' && inputs.weights
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -c constraints-linux.txt -r requirements-service.txt
+      - run: REAL_WEIGHTS=1 python -m unittest discover -s integration

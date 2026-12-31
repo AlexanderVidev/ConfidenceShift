@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "model_id": "distilbert",
+  "checkpoint": {
+    "repo": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+    "revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+    "license": "Apache-2.0"
+  },
+  "tokenizer": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "labels": [
+    "negative",
+    "positive"
+  ],
+  "max_length": 512,
+  "seed": 42,
+  "split_sha256": {
+    "sst2_calibration": "efe0a3d4e46fb75b82c72731a2dfb798d61f9c2204b3dfc6b84cff5473f14354",
+    "sst2_evaluation": "31c21ddfd47b233aea8babc0e7d757aef656b32a6e0bf9f3c28cd200d0083d82",
+    "imdb_evaluation": "fbb971616540dad2b8838a5c533713676c3743f5c8a656d88bcca87c5d97dddf"
+  },
+  "ece_bins": 15,
+  "source": "fresh",
+  "dataset_revisions": {
+    "stanfordnlp/sst2": "8d51e7e4887a4caaa95b3fbebbf53c0490b58bbb",
+    "stanfordnlp/imdb": "e6281661ce1c48d982bc483cf8a173c1bbeb5d31"
+  },
+  "device": "cpu",
+  "batch_size": 16,
+  "partitions": [
+    {
+      "partition": "sst2_calibration",
+      "examples": 436,
+      "elapsed_seconds": 23.097272566999948,
+      "examples_per_second": 18.876687658045466,
+      "truncated_examples": 0,
+      "mean_token_length": 25.23165137614679
+    },
+    {
+      "partition": "sst2_evaluation",
+      "examples": 436,
+      "elapsed_seconds": 21.381635315999972,
+      "examples_per_second": 20.39133085736147,
+      "truncated_examples": 0,
+      "mean_token_length": 25.09633027522936
+    },
+    {
+      "partition": "imdb_evaluation",
+      "examples": 2000,
+      "elapsed_seconds": 744.8091394680001,
+      "examples_per_second": 2.685251689350313,
+      "truncated_examples": 262,
+      "mean_token_length": 300.978
+    }
+  ],
+  "run_id": "a6e865923f374cb0b92c867ded345b40",
+  "parameters": {
+    "temperature": 2.558710113176192,
+    "slope": 0.3924502986740142,
+    "intercept": -0.21071525392285023
+  },
+  "python": "3.12.14",
+  "software": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "pandas": "2.3.3",
+    "torch": "2.8.0+cpu",
+    "transformers": "4.57.1",
+    "datasets": "4.4.1"
+  },
+  "scores_sha256": {
+    "sst2_calibration": "f79926034b2929eab5c349e75f9a2d04877b2aaaf08bf41aeb39aaa5980b23cf",
+    "sst2_evaluation": "2d733c40a571ef0f0666dd75a00cc7b0f2b006c05e3c6f8bd1715e465a3c381c",
+    "imdb_evaluation": "6b205f3100104e947a1fda68ebaf0ed8e358806538b0dfc55793ac26d7129220"
+  }
+}

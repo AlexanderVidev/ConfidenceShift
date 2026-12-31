@@ -1,0 +1,8 @@
+*
+!src/
+!protocol/
+!artifacts/
+!.streamlit/
+!requirements*.txt
+!constraints-linux.txt
+**/__pycache__
