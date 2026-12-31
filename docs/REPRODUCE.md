@@ -14,7 +14,7 @@ python src/benchmark.py
 python src/audit.py results/sst2_calibration_logits.csv results/imdb_evaluation_logits.csv --threshold 0.95
 ```
 
-The verifier checks the release hashes, validates IDs and labels, refits each calibrator, checks the frozen parameters and reconstructs the comparison, 48 paired intervals, 21,924 risk–coverage rows and summary in a temporary directory. The benchmark command replays only the historical DistilBERT cache in a new results/runs directory. For historical plots use `python run.py --plots` in a scratch checkout. The legacy `run.py --fresh` overwrites the original cache.
+The verifier checks the release hashes, validates IDs and labels, refits each calibrator, checks the frozen parameters and reconstructs the comparison, 48 paired intervals, 21,924 risk–coverage rows and summary in a temporary directory. The benchmark command replays only the historical DistilBERT cache in a new results/runs directory. Run `python run.py --plots` to regenerate the original study’s metric, threshold and bootstrap tables under `results/` and seven charts under `figures/`. The legacy `run.py --fresh` overwrites the original cache.
 
 ## Full CPU run
 
@@ -45,3 +45,7 @@ The comparison runs DistilBERT first and stops on changed predicted labels. Only
 - The at95 columns accept confidence ≥ 0.95. The top80 columns keep floor(0.8 × N), ordering by decreasing confidence then numeric ID. Risk is mistakes divided by accepted count. It is undefined with no accepted rows. [Curves](../artifacts/report/risk_coverage.csv) include all nonempty prefixes. Thresholds were fixed before evaluation.
 - [Comparison](../artifacts/report/comparison.csv) throughput includes both length measurement and batched tokenization, inference and device transfer. It excludes model loading, fitting and scoring. Each model ran once per split, so the three method rows share timing. The host had a two-core CPU quota on an Intel Xeon Platinum 8573C, 8 GiB memory and no CUDA GPU. Background workloads differed. These measurements cannot establish relative architecture speed.
 - [Latency](latency.csv) measures the local FastAPI test client with a fixed short sentence. The first request includes loading staged weights and, for the first model, library imports. Twenty serial warm requests per model check identical responses and cache hits. Medians and p95 exclude network and model downloads. These are smoke measurements under shared load.
+
+## Data and model sources
+
+The [registry](../src/registry.py) and [configuration](../src/config.py) pin the [DistilBERT](https://huggingface.co/distilbert/distilbert-base-uncased-finetuned-sst-2-english), [BERT](https://huggingface.co/doyoungkim/bert-base-uncased-finetuned-sst2) and [RoBERTa](https://huggingface.co/JeremiahZ/roberta-base-sst2) checkpoints. The repository includes scores, IDs and labels derived from [SST-2](https://huggingface.co/datasets/stanfordnlp/sst2) and [IMDb](https://huggingface.co/datasets/stanfordnlp/imdb). Raw reviews and weights download separately. Check the source terms and course publication rules before redistributing derived files.
