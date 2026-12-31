@@ -1,4 +1,4 @@
-"""Frozen Phase 1 membership, in inference order."""
+"""Frozen split membership, in inference order."""
 import hashlib
 import json
 

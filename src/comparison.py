@@ -1,4 +1,4 @@
-"""Phase 2B paired comparisons on the frozen evaluation sets."""
+"""Paired comparisons on the frozen evaluation sets."""
 import argparse
 import json
 from pathlib import Path

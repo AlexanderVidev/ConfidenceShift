@@ -1,12 +1,12 @@
 # ConfidenceShift
 
-## Sentiment calibration under distribution shift
+**Sentiment calibration under distribution shift**
 
 On 2,000 IMDb reviews, temperature scaling reduced DistilBERT’s expected calibration error from **8.89% to 3.55%** while preserving **89.15% accuracy**. At a 95% confidence cutoff, the model accepted 561 reviews instead of 1,806. That left 1,245 more reviews for a person to check.
 
 ConfidenceShift compares DistilBERT, BERT and RoBERTa on short SST-2 sentences and longer IMDb reviews. It fits two calibrators on 436 separate SST-2 examples and evaluates 18 combinations of checkpoint, method and dataset. A Streamlit dashboard shows how calibration changes the queue for human review. A FastAPI service applies the same decision rule to new reviews.
 
-[Results](artifacts/report/comparison.csv) · [Confidence intervals](artifacts/report/intervals.csv) · [60-second demo](docs/demo.mp4) · [Walkthrough](docs/DEMO.md) · [REST API](docs/API.md) · [Reproduction](docs/REPRODUCE.md) · [Release review](docs/RELEASE.md)
+[Results](artifacts/report/comparison.csv) · [Confidence intervals](artifacts/report/intervals.csv) · [60-second demo](docs/demo.mp4) · [Walkthrough](docs/DEMO.md) · [REST API](docs/API.md) · [Reproduction](docs/REPRODUCE.md)
 
 ![ConfidenceShift benchmark showing the same 2,000 IMDb reviews at a 95% cutoff](docs/images/benchmark.png)
 
@@ -83,6 +83,6 @@ flowchart LR
 
 The [frozen protocol](protocol/) separates calibration from 436 SST-2 and 2,000 IMDb evaluation examples. Training histories and checkpoint selection differ. All comparison intervals are within checkpoint. The sample cannot isolate the effect of review length or architecture.
 
-## Project history
+## Attribution
 
-Aleksandar Videv developed the [original DistilBERT study](docs/BASELINE.md) for UT Austin CS 388. Subsequent extensions include the reusable CSV audit, multi-checkpoint evaluation, dashboard, API and release checks. See the [original implementation plan](docs/IMPLEMENTATION_PLAN.md) and [release notes](docs/RELEASE.md) for scope, attribution and publication limits.
+Aleksandar Videv developed the original DistilBERT study for UT Austin CS 388. The multi-model benchmark, dashboard and API were developed with Codex assistance. [Reproduction notes](docs/REPRODUCE.md) describe the data, models and evaluation protocol.

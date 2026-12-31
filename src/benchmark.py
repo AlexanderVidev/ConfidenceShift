@@ -75,7 +75,7 @@ def run(model_id, fresh=False, root=RESULTS_DIR / "runs"):
         packages += ["torch", "transformers", "datasets"]
     else:
         if model_id != "distilbert":
-            raise ValueError("Only DistilBERT has a Phase 1 cache. Use --fresh.")
+            raise ValueError("Only DistilBERT has an original study cache. Use --fresh.")
         frames = load_splits()
         manifest.update(source="phase1", dataset_revisions=None,
                         cache_sha256=json.loads((PROTOCOL / "cache.json").read_text()))
