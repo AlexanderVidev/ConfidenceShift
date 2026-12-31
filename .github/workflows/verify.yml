@@ -38,8 +38,11 @@ jobs:
       - run: docker build -t confidenceshift .
       - run: |
           docker run -d --name confidence -p 127.0.0.1:8090:8090 confidenceshift
-          curl --retry 20 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:8090/health | grep '"status":"ok"'
-          curl -fsS http://127.0.0.1:8090/openapi.json | grep -q '/predict'
+          set -eo pipefail
+          curl --retry 20 --retry-all-errors --retry-delay 2 --max-time 5 -fsS \
+            http://127.0.0.1:8090/health -o health.json
+          jq -e '.status == "ok" and .manifests_ready == 3' health.json
+          curl -fsS http://127.0.0.1:8090/openapi.json | jq -e '.paths["/predict"].post != null'
       - if: failure()
         run: docker logs confidence
   live:
