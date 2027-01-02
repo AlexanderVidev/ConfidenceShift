@@ -2,7 +2,7 @@
 
 **Sentiment calibration under distribution shift**
 
-On 2,000 IMDb reviews, temperature scaling reduced DistilBERT’s expected calibration error from **8.89% to 3.55%** while preserving **89.15% accuracy**. At a 95% confidence cutoff, the model accepted 561 reviews instead of 1,806. That left 1,245 more reviews for a person to check.
+On 2,000 IMDb reviews, temperature scaling reduced DistilBERT’s expected calibration error from **8.89% to 3.55%** while preserving **89.15% accuracy**. At a 95% confidence cutoff, the model accepted 561 reviews instead of 1,806. Automatic coverage fell from 90.3% to 28.05%, leaving 1,245 more reviews for a person to check.
 
 ConfidenceShift compares DistilBERT, BERT and RoBERTa on short SST-2 sentences and longer IMDb reviews. It fits two calibrators on 436 separate SST-2 examples and evaluates 18 combinations of checkpoint, method and dataset. A Streamlit dashboard shows how calibration changes the queue for human review. A FastAPI service applies the same decision rule to new reviews.
 
